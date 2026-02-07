@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Absurd Oracle Predictor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scanlines"></div>
+    <header class="top-bar">
+      <div class="brand">
+        <div class="logo">AO</div>
+        <div>
+          <div class="title">Absurd Oracle</div>
+          <div class="subtitle">Retro Pokédex Market Predictor</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn">Home</button>
+        <button class="nav-btn">Predictions</button>
+        <button class="nav-btn">History</button>
+        <button class="nav-btn">Settings</button>
+      </nav>
+      <div class="mode">
+        <label class="mode-label">Mode</label>
+        <select id="modeSelect">
+          <option value="market">General Market</option>
+          <option value="ticker">Specific Ticker</option>
+        </select>
+        <input id="tickerInput" placeholder="AAPL" />
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="grid-panel">
+        <div class="panel-header">
+          <h2>Signal Grid</h2>
+          <button id="scanBtn" class="scan-btn">Scan</button>
+        </div>
+        <div id="cardGrid" class="card-grid"></div>
+      </section>
+
+      <section class="right-panel">
+        <div class="panel-card">
+          <h3>Prediction Graph</h3>
+          <div class="chart" id="chart">
+            <svg viewBox="0 0 320 180" aria-label="prediction chart">
+              <polyline id="chartLine" points="10,120 60,90 110,100 160,60 210,70 260,40 310,50" />
+            </svg>
+            <div class="chart-note" id="chartNote">
+              Market dipped because cats were sleepy.
+            </div>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h3>Contribution Breakdown</h3>
+          <div id="breakdown" class="breakdown"></div>
+          <div class="toggle-row">
+            <label for="breakdownToggle">Show weights</label>
+            <input id="breakdownToggle" type="checkbox" checked />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="chat-panel">
+      <div class="chat-header">
+        <span>Absurd Oracle Terminal</span>
+        <span class="status" id="status">Idle</span>
+      </div>
+      <div id="chatLog" class="chat-log"></div>
+      <div class="chat-input">
+        <span class="prompt">&gt;</span>
+        <span id="chatPrompt">Select a source to hear its prophecy.</span>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>

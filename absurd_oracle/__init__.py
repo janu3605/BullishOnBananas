@@ -1,0 +1,1 @@
+"""Absurd Oracle package."""
